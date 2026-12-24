@@ -273,7 +273,47 @@ header, main, footer {
 }
 
 .activity-embed {
-  min-height: 200px;
+  min-height: 60px;
+}
+
+.embed-load {
+  display: block;
+  margin: 0 0 20px;
+  padding: 10px 20px;
+  border: 1px solid rgba(var(--accent), 0.45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: rgb(var(--accent));
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.embed-load:hover:not(:disabled) {
+  background: #fff;
+}
+.embed-load:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* widgets.js 読み込み前の投稿(テキストのみ)の表示 */
+.activity-embed .twitter-tweet {
+  margin: 0 0 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  line-height: 1.8;
+  word-break: break-word;
+}
+.activity-embed .twitter-tweet p {
+  white-space: pre-line;
+  margin-bottom: 8px;
+}
+.activity-embed .twitter-tweet a {
+  color: rgb(var(--accent));
 }
 
 .activity-section {
