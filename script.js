@@ -1,39 +1,31 @@
-// cursor spotlight
-const root = document.documentElement;
-window.addEventListener("pointermove", (e) => {
-  root.style.setProperty("--mx", `${e.clientX}px`);
-  root.style.setProperty("--my", `${e.clientY}px`);
-});
-
-// scroll reveal
-const revealEls = document.querySelectorAll(".reveal");
-const io = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
-        io.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-revealEls.forEach((el) => io.observe(el));
-
-// subtle 3D tilt on link cards
-const cards = document.querySelectorAll(".link-card");
-cards.forEach((card) => {
-  card.addEventListener("pointermove", (e) => {
-    const rect = card.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(600px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-5px)`;
-  });
-  card.addEventListener("pointerleave", () => {
-    card.style.transform = "";
-  });
-});
-
-// footer year
+// フッターの年
 const yearEl = document.querySelector(".footer-year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// X(Twitter)の埋め込みは重いので、RECENT ACTIVITY が近づいてから読み込む
+const activity = document.querySelector(".activity-section");
+
+function loadTwitterWidgets() {
+  const s = document.createElement("script");
+  s.src = "https://platform.x.com/widgets.js";
+  s.async = true;
+  s.charset = "utf-8";
+  document.body.appendChild(s);
+}
+
+if (activity) {
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          loadTwitterWidgets();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    io.observe(activity);
+  } else {
+    loadTwitterWidgets();
+  }
+}
