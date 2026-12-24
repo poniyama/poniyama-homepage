@@ -275,24 +275,10 @@ header, main, footer {
 .activity-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   margin-bottom: 16px;
 }
-
-.embed-load {
-  padding: 8px 16px;
-  border: 1px solid rgba(var(--accent), 0.45);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-  color: rgb(var(--accent));
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-.embed-load:hover:not(:disabled) { background: #fff; }
-.embed-load:disabled { opacity: 0.6; cursor: default; }
 
 .activity-nav { display: flex; gap: 8px; }
 
