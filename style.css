@@ -272,19 +272,102 @@ header, main, footer {
   padding: 28px;
 }
 
-/* 縦に並べる投稿リスト */
-.activity-track {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+/* ---------- ACTIVITIES(年ごとのアコーディオン一覧) ---------- */
+
+.year-group + .year-group { margin-top: 32px; }
+
+.year {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  padding-bottom: 8px;
+  border-bottom: 1px dotted rgba(38, 32, 50, 0.3);
 }
 
-.activity-card {
-  width: 100%;
-  max-width: 550px;
+.act-item { border-bottom: 1px solid var(--border); }
+.act-item:last-child { border-bottom: 0; }
+
+.act-item summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 4px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s ease;
+}
+.act-item summary::-webkit-details-marker { display: none; }
+.act-item summary:hover { background: rgba(255, 255, 255, 0.45); }
+
+.act-date {
+  flex: 0 0 auto;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.act-tag {
+  flex: 0 0 auto;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border: 1px solid rgba(var(--accent), 0.4);
+  border-radius: 999px;
+  color: rgb(var(--accent));
+}
+
+.act-title {
+  flex: 1 1 auto;
   min-width: 0;
-  padding: 16px 18px;
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* ＋ / − アイコン */
+.act-plus {
+  flex: 0 0 auto;
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(38, 32, 50, 0.05);
+}
+.act-plus::before,
+.act-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1.5px;
+  background: var(--text);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+.act-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.act-item[open] .act-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.act-item[open] .act-plus { background: var(--gradient); }
+
+.act-body {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 20px;
+  min-height: 80px;
+}
+.act-body .twitter-tweet { margin: 0 auto; }
+
+/* 埋め込み前(読み込み中・失敗時)の本文表示 */
+.x-tweet {
+  max-width: 550px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.7);
@@ -292,31 +375,13 @@ header, main, footer {
   line-height: 1.75;
   word-break: break-word;
 }
+.x-tweet p { white-space: pre-line; margin-bottom: 8px; }
+.x-tweet a { color: rgb(var(--accent)); }
 
-.activity-card .twitter-tweet { margin: 0; }
-
-/* 埋め込み前(または失敗時)は本文を6行までに省略 */
-.activity-card:not(.is-embedded) p {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 6;
-  line-clamp: 6;
-  overflow: hidden;
-  white-space: pre-line;
-  margin-bottom: 10px;
-}
-
-.activity-card:not(.is-embedded) a { color: rgb(var(--accent)); }
-
-.activity-card.is-embedded {
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.activity-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1200px;
+@media (max-width: 560px) {
+  .act-item summary { flex-wrap: wrap; row-gap: 6px; }
+  .act-title { flex-basis: 100%; order: 3; }
+  .act-plus { margin-left: auto; }
 }
 
 .activity-note {

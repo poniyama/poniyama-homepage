@@ -2,28 +2,48 @@
 const yearEl = document.querySelector(".footer-year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// X(Twitter)の埋め込みを自動で読み込む。
-// 画面の上部表示を邪魔しないよう、ページ表示後に widgets.js を読み込む。
-const track = document.querySelector(".activity-track");
+// ACTIVITIES: ＋を開いたときに、その投稿だけXの埋め込みを読み込む。
+// (閉じている間は iframe も widgets.js も読み込まないので軽い)
+let widgetsPromise = null;
 
-function loadEmbeds() {
-  // 埋め込み幅(スマホでは画面幅に収める)
-  const width = Math.min(550, track.clientWidth);
-  track.querySelectorAll(".twitter-tweet").forEach((q) => q.setAttribute("data-width", width));
-  track.querySelectorAll(".activity-card").forEach((c) => c.classList.add("is-embedded"));
-
-  const s = document.createElement("script");
-  s.src = "https://platform.x.com/widgets.js";
-  s.async = true;
-  s.charset = "utf-8";
-  // 読み込みに失敗したら、本文テキストのカード表示のままにする
-  s.onerror = () => {
-    track.querySelectorAll(".activity-card").forEach((c) => c.classList.remove("is-embedded"));
-  };
-  document.body.appendChild(s);
+function loadWidgets() {
+  if (widgetsPromise) return widgetsPromise;
+  widgetsPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://platform.x.com/widgets.js";
+    s.async = true;
+    s.charset = "utf-8";
+    s.onload = () => resolve(window.twttr);
+    s.onerror = () => {
+      widgetsPromise = null; // 次に開いたときに再試行できるようにする
+      reject(new Error("widgets.js failed to load"));
+    };
+    document.body.appendChild(s);
+  });
+  return widgetsPromise;
 }
 
-if (track) {
-  if (document.readyState === "complete") loadEmbeds();
-  else window.addEventListener("load", loadEmbeds);
-}
+document.querySelectorAll(".act-item").forEach((item) => {
+  item.addEventListener("toggle", () => {
+    if (!item.open || item.dataset.embedded) return;
+    item.dataset.embedded = "1";
+
+    const body = item.querySelector(".act-body");
+    const quote = body.querySelector(".x-tweet");
+    if (!quote) return;
+
+    // 埋め込み幅(スマホでは画面幅に収める)
+    quote.setAttribute("data-width", Math.min(550, body.clientWidth));
+    quote.classList.remove("x-tweet");
+    quote.classList.add("twitter-tweet");
+
+    loadWidgets()
+      .then((twttr) => twttr.ready(() => twttr.widgets.load(body)))
+      .catch(() => {
+        // 失敗したら本文テキストの表示のまま、もう一度開けば再試行する
+        quote.classList.remove("twitter-tweet");
+        quote.classList.add("x-tweet");
+        delete item.dataset.embedded;
+      });
+  });
+});
