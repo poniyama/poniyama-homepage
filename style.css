@@ -340,6 +340,12 @@ header, main, footer {
 .activity-card:not(.is-embedded) a { color: rgb(var(--accent)); }
 
 .activity-card.is-embedded {
+  height: min(560px, 75vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(38, 32, 50, 0.25) transparent;
   padding: 0;
   border: 0;
   background: none;
