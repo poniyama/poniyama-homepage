@@ -326,6 +326,7 @@ header, main, footer {
 }
 
 .intro-text {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-size: 15px;
   line-height: 2;
   color: var(--text);
